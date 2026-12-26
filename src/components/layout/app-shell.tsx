@@ -43,6 +43,7 @@ import { className, classesForTeacher, enrolled, fullName, subjectName } from '@
 import { notificationsFor } from '@/services/notifications'
 import { cn } from '@/lib/utils'
 import type { Region, Role } from '@/types'
+import { Logo } from '@/components/shared/logo'
 import { Avatar, Button, Empty, LinkButton } from '@/components/ui/basics'
 import { Confirm, Menu, MenuItem, Modal, Tip, Toaster, TooltipProvider } from '@/components/ui/overlays'
 
@@ -74,9 +75,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname()
   return (
     <div className="flex h-full flex-col bg-night text-white">
-      <div className="px-4 pt-4 pb-3">
-        <p className="font-display text-xl leading-none">Automeva</p>
-        <p className="mt-1 text-[13px] text-marigold">EduFlow AI</p>
+      <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
+        <Logo size={38} />
+        <div>
+          <p className="font-display text-xl leading-none">Automeva</p>
+          <p className="mt-1 text-[13px] text-marigold">EduFlow AI</p>
+        </div>
       </div>
       <div className="mx-3 mb-2 flex items-center gap-2.5 rounded-md bg-white/8 p-2">
         <span
@@ -431,7 +435,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (!ready) {
     return (
       <div role="status" className="flex min-h-dvh items-center justify-center">
-        <p className="animate-pulse font-display text-xl text-brand">Opening EduFlow AI…</p>
+        <div className="flex animate-pulse flex-col items-center gap-3">
+          <Logo size={56} />
+          <p className="font-display text-xl text-brand">Opening EduFlow AI…</p>
+        </div>
       </div>
     )
   }
