@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', ui-sans-serif, sans-serif;
+  --color-canvas: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-sunken: #eceef6;
+  --color-line: #e1e3ee;
+  --color-ink: #171a2e;
+  --color-muted: #555a72;
+  --color-brand: #4b3fd6;
+  --color-brand-strong: #3a2fb4;
+  --color-brand-soft: #ecebfd;
+  --color-night: #17153a;
+  --color-hero: #352a9e;
+  --color-marigold: #f5b32f;
+  --color-marigold-soft: #fdf1d3;
+  --color-good: #136b42;
+  --color-good-soft: #def3e7;
+  --color-warn: #7d4e00;
+  --color-warn-soft: #fcf0cf;
+  --color-bad: #b02a37;
+  --color-bad-soft: #fde5e7;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgb(23 26 46 / 0.04), 0 8px 24px -18px rgb(23 26 46 / 0.25);
+  --animate-enter: enter 200ms ease-out both;
+  --animate-fade: fade 180ms ease-out both;
+  --animate-drawer: drawer 220ms ease-out both;
+  --animate-drawer-left: drawer-left 220ms ease-out both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes drawer {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes drawer-left {
+    from {
+      transform: translateX(-24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* Dark theme: the same tokens, re-pointed. Printed sheets stay light. */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --color-canvas: #0f1020;
+    --color-surface: #191a2e;
+    --color-sunken: #242640;
+    --color-line: #30324f;
+    --color-ink: #eef0fb;
+    --color-muted: #a9adc9;
+    --color-brand: #a49cff;
+    --color-brand-strong: #bdb7ff;
+    --color-brand-soft: #2b2858;
+    --color-night: #0a0a18;
+    --color-hero: #2c2378;
+    --color-marigold-soft: #3a2f14;
+    --color-good: #7fdcab;
+    --color-good-soft: #12372a;
+    --color-warn: #f6c766;
+    --color-warn-soft: #3a2e12;
+    --color-bad: #ff9aa4;
+    --color-bad-soft: #43202a;
+  }
+  /* The dark brand colour is light, so text on it has to be dark. */
+  :root.dark .bg-brand.text-white,
+  :root.dark .bg-brand .text-white {
+    color: #14122e;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='tab'],
+  summary {
+    cursor: pointer;
+  }
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 0 0.75rem;
+  height: 2.375rem;
+  font-size: 0.875rem;
+  transition: border-color 150ms;
+}
+.field-input:hover {
+  border-color: #bcc6be;
+}
+textarea.field-input {
+  height: auto;
+  padding-block: 0.5rem;
+}
+.field-input[aria-invalid='true'] {
+  border-color: var(--color-bad);
+}
+@media (max-width: 640px) {
+  .field-input {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Printing a voucher, receipt or report card prints only that sheet. */
+@media print {
+  body:has(.print-area) {
+    background: #fff !important;
+  }
+  body:has(.print-area) > *:not(:has(.print-area)) {
+    display: none !important;
+  }
+  body:has(.print-area) [role='dialog']:has(.print-area) {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    --tw-translate-x: 0px !important;
+    --tw-translate-y: 0px !important;
+    transform: none !important;
+    animation: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+  }
+  [role='dialog']:has(.print-area) * {
+    overflow: visible !important;
+  }
+  [role='dialog']:has(.print-area) > :not(:has(.print-area)),
+  .no-print {
+    display: none !important;
+  }
+}
